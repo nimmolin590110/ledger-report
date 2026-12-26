@@ -1,0 +1,21 @@
+name: CI/CD
+
+on:                      # 什麼時候執行
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:                  # CI：測試並產生網頁
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7        # 拿到你的程式碼
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -v                   # 失敗就停在這裡
+      - run: python report.py            # 產生 site/index.html
