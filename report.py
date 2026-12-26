@@ -20,7 +20,7 @@ def budget_status(spent, budget):
     """未滿 80% 狀況良好，80%～100% 快用完了，超過 100% 已超支。"""
     if spent > budget:
         return "已超支"
-    if spent >= budget * 0.8:
+    if spent > budget * 0.8:
         return "快用完了"
     return "狀況良好"
 
