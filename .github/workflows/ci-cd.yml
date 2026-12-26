@@ -19,3 +19,21 @@ jobs:
       - run: pip install pytest
       - run: pytest -v                   # 失敗就停在這裡
       - run: python report.py            # 產生 site/index.html
+      - uses: actions/upload-pages-artifact@v5   # 新增：把 site 交給 deploy
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:                # 新增：CD，把網頁放上線
+    needs: test          # test 通過才會執行
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
